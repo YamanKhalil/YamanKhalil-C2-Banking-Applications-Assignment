@@ -5,6 +5,14 @@ int attempts = 3;
 
 decimal balance = 15000.00m;
 
+decimal dailyWithdrawn = 0.00m;
+decimal buket = 0.00m;
+int banknotes200 = 20;
+int banknotes100 = 30;
+
+decimal totalDeposit = 0;
+
+
 while (true)
 {
     Console.WriteLine("Enter PIN:");
@@ -36,11 +44,7 @@ while (true)
             Console.WriteLine("Amount to withdraw: ");
 
             decimal withdrawAmount = Convert.ToDecimal(Console.ReadLine());
-            decimal dailyWithdrawn = 0.00m;
-            decimal buket = 0.00m;
-            int banknotes200 = 20;
-            int banknotes100 = 30;
-
+           
             int withrdrawnbanknotes200 = 0;
             int withrdrawnbanknotes100 = 0;
 
@@ -119,12 +123,52 @@ while (true)
          }
         else if (choice == 3)
         {
+            Console.WriteLine("Number of banknotes to deposit: ");
+            int numBanknotes = Convert.ToInt32(Console.ReadLine());
 
+            for (int i = 0; i < numBanknotes; i++)
+            {
+                Console.WriteLine($"Value of banknote {i + 1}: ");
+                decimal banknoteValue = Convert.ToDecimal(Console.ReadLine());
+
+                if (banknoteValue == 100 || banknoteValue == 200)
+                {
+                    if(totalDeposit + banknoteValue > 20000)
+                    {
+                        Console.WriteLine("Rejected: Deposit limit of 20,000 EGP exceeded.");
+                        break;
+                    }
+                    totalDeposit += banknoteValue;
+                    if (banknoteValue == 200)
+                    {
+                        banknotes200++;
+                    }
+                    else
+                    {
+                        banknotes100++;
+                    }
+                }
+                else
+                {
+                    Console.WriteLine("Rejected: Only 100 and 200 EGP banknotes are accepted.");
+                }
+            }
+
+            if (totalDeposit > 0)
+            {
+                balance += totalDeposit;
+                Console.WriteLine($"Deposited: {totalDeposit} EGP");
+            }
+            else
+            {
+                Console.WriteLine("No valid banknotes were accepted.");
+            }
         }
+
         else if (choice == 4)
         {
             Console.WriteLine("Exiting...");
-
+            return;
         }
         else
         {
@@ -133,4 +177,3 @@ while (true)
         }
     }
 }
-
