@@ -168,6 +168,14 @@ while (true)
         else if (choice == 4)
         {
             Console.WriteLine("Exiting...");
+
+            Console.WriteLine("===== SESSION SUMMARY =====");
+            Console.WriteLine($"Opening balance : 15,000.00 EGP");
+            Console.WriteLine($"Total withdrawn : {dailyWithdrawn} EGP");
+            Console.WriteLine($"Total deposited : {totalDeposit} EGP");
+            Console.WriteLine($"Final balance   : {balance} EGP");
+            Console.WriteLine("Balance status  : " + (balance > 15000 ? "Increased" : balance < 15000 ? "Decreased" : "Unchanged"));
+
             return;
         }
         else
