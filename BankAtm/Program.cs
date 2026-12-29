@@ -6,7 +6,6 @@ int attempts = 3;
 decimal balance = 15000.00m;
 
 decimal dailyWithdrawn = 0.00m;
-decimal buket = 0.00m;
 int banknotes200 = 20;
 int banknotes100 = 30;
 
@@ -52,6 +51,8 @@ while (true)
 
         int withrdrawnbanknotes200 = 0;
         int withrdrawnbanknotes100 = 0;
+        decimal buket = 0.00m;
+
 
         if (withdrawAmount < 100)
         {
