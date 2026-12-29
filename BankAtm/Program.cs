@@ -1,6 +1,6 @@
 ﻿
 string PIN = "";
-int choice = 0;
+string choice = "";
 int attempts = 3;
 
 decimal balance = 15000.00m;
@@ -39,12 +39,12 @@ while (true)
     Console.WriteLine("1. Check Balance 2. Withdraw Cash 3. Deposit Cash 4. Exit");
     Console.WriteLine("Choose: ");
 
-    choice = Convert.ToInt32(Console.ReadLine());
-    if (choice == 1)
+    choice = Console.ReadLine();
+    if (choice == "1")
     {
         Console.WriteLine($"Your balance is: {balance} EGP");
     }
-    else if (choice == 2)
+    else if (choice == "2")
     {
         Console.WriteLine("Amount to withdraw: ");
 
@@ -126,7 +126,7 @@ while (true)
             }
         }
     }
-    else if (choice == 3)
+    else if (choice == "3")
     {
         Console.WriteLine("Number of banknotes to deposit: ");
         int numBanknotes = Convert.ToInt32(Console.ReadLine());
@@ -170,7 +170,7 @@ while (true)
         }
     }
 
-    else if (choice == 4)
+    else if (choice == "4")
     {
         Console.WriteLine("Exiting...");
 
