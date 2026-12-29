@@ -5,8 +5,9 @@ int attempts = 3;
 
 decimal balance = 15000.00m;
 decimal dailywithdrawLimit = 6000.00m;
-
 decimal totalWithdrawn = 0.00m;
+
+decimal dailydepositLimit = 20000.00m;
 int banknotes200 = 20;
 int banknotes100 = 30;
 
@@ -131,22 +132,22 @@ while (true)
     else if (choice == "3")
     {
         Console.WriteLine("Number of banknotes to deposit: ");
-        int numBanknotes = Convert.ToInt32(Console.ReadLine());
+        string numBanknotes = Console.ReadLine();
 
-        for (int i = 0; i < numBanknotes; i++)
+        for (int i = 0; i < Convert.ToInt32(numBanknotes); i++)
         {
             Console.WriteLine($"Value of banknote {i + 1}: ");
-            decimal banknoteValue = Convert.ToDecimal(Console.ReadLine());
+            string banknoteValue = Console.ReadLine();
 
-            if (banknoteValue == 100 || banknoteValue == 200)
+            if (banknoteValue == "100" || banknoteValue == "200")
             {
-                if (totalDeposit + banknoteValue > 20000)
+                if (totalDeposit + Convert.ToDecimal(banknoteValue) > dailydepositLimit)
                 {
-                    Console.WriteLine("Rejected: Deposit limit of 20,000 EGP exceeded.");
+                    Console.WriteLine($"Rejected: Deposit limit of {dailydepositLimit} EGP exceeded.");
                     break;
                 }
-                totalDeposit += banknoteValue;
-                if (banknoteValue == 200)
+                totalDeposit += Convert.ToDecimal(banknoteValue);
+                if (banknoteValue == "200")
                 {
                     banknotes200++;
                 }
