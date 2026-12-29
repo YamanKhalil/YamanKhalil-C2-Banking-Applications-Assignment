@@ -4,8 +4,9 @@ string choice = "";
 int attempts = 3;
 
 decimal balance = 15000.00m;
+decimal dailywithdrawLimit = 6000.00m;
 
-decimal dailyWithdrawn = 0.00m;
+decimal totalWithdrawn = 0.00m;
 int banknotes200 = 20;
 int banknotes100 = 30;
 
@@ -69,7 +70,7 @@ while (true)
             Console.WriteLine("Rejected: Please enter an amount in multiples of 100.");
             continue;
         }
-        else if (dailyWithdrawn + withdrawAmount > 10000)
+        else if (totalWithdrawn + withdrawAmount > dailywithdrawLimit)
         {
             Console.WriteLine("Rejected: Daily withdrawal limit exceeded.");
             continue;
@@ -119,9 +120,9 @@ while (true)
             else
             {
                 balance -= withdrawAmount;
-                dailyWithdrawn += withdrawAmount;
+                totalWithdrawn += withdrawAmount;
                 Console.WriteLine($"Withdrawal successful. Your new balance is: {balance} EGP \n" +
-                    $"your daily withdrawal amount is: {dailyWithdrawn} EGP");
+                    $"your daily withdrawal amount is: {totalWithdrawn} EGP");
 
                 Console.WriteLine($"Take: {withrdrawnbanknotes200} x 200, {withrdrawnbanknotes100} x 100");
             }
@@ -177,7 +178,7 @@ while (true)
 
         Console.WriteLine("===== SESSION SUMMARY =====");
         Console.WriteLine($"Opening balance : 15,000.00 EGP");
-        Console.WriteLine($"Total withdrawn : {dailyWithdrawn} EGP");
+        Console.WriteLine($"Total withdrawn : {totalWithdrawn} EGP");
         Console.WriteLine($"Total deposited : {totalDeposit} EGP");
         Console.WriteLine($"Final balance   : {balance} EGP");
         Console.WriteLine("Balance status  : " + (balance > 15000 ? "Increased" : balance < 15000 ? "Decreased" : "Unchanged"));
