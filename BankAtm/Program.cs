@@ -4,7 +4,7 @@ string choice = "";
 int attempts = 3;
 
 decimal balance = 15000.00m;
-decimal dailywithdrawLimit = 6000.00m;
+decimal dailywithdrawLimit = 10000.00m;
 decimal totalWithdrawn = 0.00m;
 
 decimal dailydepositLimit = 20000.00m;
